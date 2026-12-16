@@ -1,0 +1,22 @@
+post_install() {
+    echo ""
+    echo ">>> CubeFlipper installed!"
+    echo ">>> It will enable itself automatically next time you log in to Cinnamon,"
+    echo ">>> and takes over Alt+Tab (and Ctrl+Alt+Tab) for a cube-style window switch."
+    echo ">>> To enable it RIGHT NOW without logging out, run:"
+    echo ">>>   /usr/lib/cubeflipper/enable-extension.sh"
+    echo ""
+}
+
+post_upgrade() {
+    echo ""
+    echo ">>> CubeFlipper upgraded. Log out/in (or 'cinnamon --replace') to load the new version."
+    echo ""
+}
+
+post_remove() {
+    echo ""
+    echo ">>> CubeFlipper removed. Alt+Tab reverts to the normal switcher next login."
+    echo ">>> If it's still listed in Cinnamon's Extensions settings, remove it from there too."
+    echo ""
+}

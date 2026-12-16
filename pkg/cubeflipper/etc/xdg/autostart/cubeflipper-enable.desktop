@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cube Flipper Extension Enable
+Comment=Auto-enables the Cube Flipper window switcher in Cinnamon
+Exec=/usr/lib/cubeflipper/enable-extension.sh
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=X-Cinnamon;
