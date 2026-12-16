@@ -118,6 +118,12 @@ CubeSwitcher.prototype = {
         for (let i = 0; i < n; i++) {
             let preview = this._previews[i];
             preview._cubeBaseAngle = i * this._faceAngle;
+            // The base switcher classes anchor each preview by its own
+            // center (anchor_gravity CENTER) so x/y means "my center goes
+            // here". That doesn't combine predictably with pivot_point for
+            // the 3D rotation below, so it is reset to a plain top-left
+            // anchor here and centering is done explicitly in _updateList.
+            preview.set_anchor_point(0, 0);
             preview.set_pivot_point(0.5, 0.5);
             preview.pivot_point_z = -this._centerDepth;
         }
@@ -150,8 +156,8 @@ CubeSwitcher.prototype = {
 
         previews.forEach((preview, i) => {
             preview.ease({
-                x: this._centerX,
-                y: this._centerY,
+                x: this._centerX - preview.target_width / 2,
+                y: this._centerY - preview.target_height / 2,
                 rotation_angle_y: targets[i],
                 duration: ANIMATION_TIME,
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,

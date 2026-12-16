@@ -6,9 +6,9 @@ xdata = pkgtype=pkg
 pkgver = 0.1.0-1
 pkgdesc = Cinnamon window switcher that puts open windows on a rotating 3D cube (Ctrl+Alt+Tab, and takes over Alt+Tab)
 url = 
-builddate = 1797444588
+builddate = 1797451784
 packager = Unknown Packager
-size = 10932
+size = 11403
 arch = any
 license = MIT
 depend = cinnamon
