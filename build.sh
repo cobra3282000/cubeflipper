@@ -6,7 +6,7 @@ cd "$(dirname "$(realpath "$0")")"
 echo "==> Building cubeflipper..."
 PKGEXT='.pkg.tar.zst' makepkg --force --cleanbuild --nodeps
 
-PKG=$(ls -1 cubeflipper-*.pkg.tar.zst 2>/dev/null | head -1 || true)
+PKG=$(ls -t cubeflipper-*.pkg.tar.zst 2>/dev/null | head -1 || true)
 
 if [[ -n "$PKG" ]]; then
     echo ""

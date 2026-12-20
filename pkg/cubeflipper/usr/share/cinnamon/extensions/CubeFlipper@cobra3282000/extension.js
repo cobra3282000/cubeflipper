@@ -177,6 +177,13 @@ CubeSwitcher.prototype = {
                 x: this._centerX - preview.target_width / 2,
                 y: this._centerY - preview.target_height / 2,
                 rotation_angle_y: targets[i],
+                // _createList() (base class) starts a minimized window's
+                // preview at opacity 0 and never raises it again on its own;
+                // the stock Coverflow/Timeline switchers only avoid a
+                // permanently blank face because their own _updateList()
+                // unconditionally sets opacity: 255 every time it repositions
+                // a preview, same as here.
+                opacity: 255,
                 duration: ANIMATION_TIME,
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
             });
