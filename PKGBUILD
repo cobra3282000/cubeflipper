@@ -1,6 +1,6 @@
 # Maintainer: cobra3282000
 pkgname=cubeflipper
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Cinnamon window switcher that puts open windows on a rotating 3D cube (Ctrl+Alt+Tab, and takes over Alt+Tab)"
 arch=('any')

@@ -2,7 +2,7 @@
     "uuid": "CubeFlipper@cobra3282000",
     "name": "Cube Flipper",
     "description": "Ctrl+Alt+Tab cycles open windows on a rotating 3D cube, instead of the flat Coverflow/Timeline switcher.",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "cinnamon-version": ["6.0"],
     "url": "https://github.com/cobra3282000/cubeflipper",
     "author": "cobra3282000"

@@ -3,12 +3,12 @@
 pkgname = cubeflipper
 pkgbase = cubeflipper
 xdata = pkgtype=pkg
-pkgver = 0.1.0-1
+pkgver = 0.1.1-1
 pkgdesc = Cinnamon window switcher that puts open windows on a rotating 3D cube (Ctrl+Alt+Tab, and takes over Alt+Tab)
 url = 
-builddate = 1797451784
+builddate = 1797780693
 packager = Unknown Packager
-size = 11403
+size = 12286
 arch = any
 license = MIT
 depend = cinnamon

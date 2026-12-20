@@ -60,6 +60,24 @@ CubeSwitcher.prototype = {
         return this._activeMonitor;
     },
 
+    // A maximized/fullscreen window with nothing else to composite over is
+    // unredirected by Mutter straight to the screen, so its compositor
+    // texture goes stale -- which is what a blank cube face actually is.
+    // Neither AppSwitcher3D nor AppSwitcher disables that, unlike every
+    // other live-thumbnail effect in Cinnamon (overview, expo, osdWindow,
+    // closeDialog, workspaceAnimation), so it is done here instead, bracketed
+    // around exactly the one _show/_hide pair the base class's own destroy()
+    // guarantees per switcher instance.
+    _show: function () {
+        Meta.disable_unredirect_for_display(global.display);
+        AppSwitcher3D.AppSwitcher3D.prototype._show.call(this);
+    },
+
+    _hide: function () {
+        Meta.enable_unredirect_for_display(global.display);
+        AppSwitcher3D.AppSwitcher3D.prototype._hide.call(this);
+    },
+
     // binding.is_reversed() only reflects real gsettings-schema bindings
     // correctly for the ones the stock switcher already registers; the
     // Ctrl+Alt+Tab entry point is a plain custom keybinding, which does not
